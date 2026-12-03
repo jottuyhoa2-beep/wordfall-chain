@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordfall Chain — Trace Words, Watch Them Fall</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Wordfall Chain</h1>
+  <p class="tagline">Trace a word. Watch it fall. Chain the last letter.</p>
+</header>
+
+<section id="startScreen" class="card">
+  <h2>How to play</h2>
+  <ol class="rules">
+    <li>You have <b>90 seconds</b>. Tap letter tiles on the 5×5 board, one after another.</li>
+    <li>Tiles must <b>touch</b>, sideways, up and down, or diagonally. Tap the last tile again to undo it.</li>
+    <li>Your first word must start with the big letter shown. After that, every word must start with the <b>last letter</b> of the word before it. SUN → NEST → TIGER → RAIN…</li>
+    <li>Words need <b>3 letters or more</b>, must be in the game's word list, and cannot repeat.</li>
+    <li>When a word scores, its tiles <b>vanish</b>. The letters above fall down and new letters drop in, so the board is never the same twice.</li>
+    <li><b>Rare letters pay more:</b> Q and Z are 10 points a letter, J and X are 8. <b>5 correct words in a row starts FEVER:</b> double points for 10 seconds.</li>
+  </ol>
+  <div class="twist"><b>The twist:</b> you cannot type any word you like. A word only counts if you can find it on the board, trace it tile by tile, and start it with the chained letter — and the moment you use it, it falls away and changes the board for the next word. Hint traces a legal word for you. Shuffle (−10) deals a fresh board.</div>
+  <p><b>Controls:</b> mouse or touch — tap tiles, then Submit. No typing, no keyboard needed.</p>
+  <p class="center"><button id="startBtn" class="big" type="button">Start — 90 seconds</button></p>
+  <p class="center small">Best score on this computer: <span id="bestScore">0</span> &nbsp;·&nbsp; No install, no network, one small game, played start to finish.</p>
+</section>
+
+<section id="gameScreen" class="hidden">
+  <div class="hud">
+    <div class="stat"><div class="label">Score</div><div class="value" id="score">0</div></div>
+    <div class="stat"><div class="label">Time</div><div class="value" id="time">90s</div></div>
+    <div class="stat"><div class="label">Words</div><div class="value" id="wordCount">0</div></div>
+    <div class="stat"><div class="label">Streak</div><div class="value" id="streak">0</div></div>
+  </div>
+  <div class="timerbar" id="timerBar"><div id="timerFill"></div></div>
+  <div class="fever" id="feverBox">🔥 FEVER — double points! 🔥</div>
+  <div class="card">
+    <p class="nextletter">Next word must start with <span class="bigletter" id="reqLetter">S</span></p>
+    <div id="board"></div>
+    <p id="traced">Tap tiles on the board…</p>
+    <p id="feedback" class="info">Tap a tile to start your word.</p>
+    <p class="center">
+      <button id="submitBtn" type="button">Submit word</button>
+      <button id="clearBtn" class="secondary" type="button">Clear</button>
+    </p>
+    <p class="center">
+      <button id="hintBtn" class="secondary" type="button">Hint (<span id="hintsLeft">3</span> left)</button>
+      <button id="shuffleBtn" class="secondary" type="button">Shuffle −10</button>
+      <button id="muteBtn" class="secondary" type="button">Sound: on</button>
+    </p>
+  </div>
+  <div class="card">
+    <h2>Your chain</h2>
+    <div id="chain"><span class="small">No words yet. The first word starts the chain.</span></div>
+  </div>
+  <p class="center"><button id="howBtn" class="secondary" type="button">How to play</button></p>
+</section>
+
+<section id="endScreen" class="card hidden">
+  <h2>Time! Your chain ends here.</h2>
+  <p class="center">Score: <b style="font-size:34px" id="finalScore">0</b></p>
+  <p class="center rank" id="finalRank">First Link</p>
+  <p class="center">Words: <b id="finalWords">0</b> &nbsp;·&nbsp; Longest word: <b id="finalLongest">—</b> &nbsp;·&nbsp; Best streak: <b id="finalBestChain">0</b></p>
+  <p class="center">Best on this computer: <b id="finalBest">0</b></p>
+  <h2>Words you found</h2>
+  <ol id="finalList"></ol>
+  <p class="center"><button id="againBtn" class="big" type="button">Play again</button></p>
+</section>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>

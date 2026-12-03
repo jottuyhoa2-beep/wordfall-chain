@@ -1,0 +1,5 @@
+out/
+kit/
+shots.py
+wordchain-rush-playtest.html
+.playwright-venv/

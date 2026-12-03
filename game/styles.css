@@ -1,0 +1,47 @@
+/* styles.css — the look of Wordfall Chain. One job: layout and colour. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: #fdf6e3; color: #22223b; min-height: 100vh; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 18px 16px 40px; }
+header { text-align: center; margin-bottom: 10px; }
+h1 { font-size: 42px; margin: 6px 0 2px; letter-spacing: 1px; color: #b3541e; }
+.tagline { font-size: 18px; margin: 0; color: #555; font-style: italic; }
+.card { background: #fffdf5; border: 2px solid #e8dcc3; border-radius: 14px; padding: 16px 18px; margin: 12px 0; box-shadow: 0 2px 0 #e8dcc3; }
+h2 { margin: 0 0 8px; font-size: 22px; }
+.rules li { margin: 6px 0; font-size: 17px; line-height: 1.45; }
+.rules b { color: #b3541e; }
+.twist { background: #fff3cd; border: 2px dashed #d9a441; border-radius: 10px; padding: 10px 12px; font-size: 17px; line-height: 1.45; }
+button { font-family: inherit; font-size: 17px; font-weight: bold; cursor: pointer; border: 2px solid #22223b; border-radius: 10px; padding: 10px 16px; background: #22223b; color: #fff; }
+button.secondary { background: #fff; color: #22223b; }
+button.big { font-size: 21px; padding: 14px 28px; background: #b3541e; border-color: #b3541e; }
+button:disabled { opacity: 0.45; cursor: default; }
+.center { text-align: center; }
+.hud { display: flex; gap: 10px; flex-wrap: wrap; }
+.stat { flex: 1; min-width: 110px; background: #fffdf5; border: 2px solid #e8dcc3; border-radius: 12px; padding: 8px 10px; text-align: center; }
+.stat .label { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #777; }
+.stat .value { font-size: 30px; font-weight: bold; }
+.timerbar { height: 12px; background: #eee; border-radius: 6px; overflow: hidden; margin-top: 10px; }
+.timerbar > div { height: 100%; background: #2a9d8f; width: 100%; }
+.timerbar.low > div { background: #d62828; }
+.nextletter { text-align: center; font-size: 19px; margin: 10px 0 4px; }
+.nextletter .bigletter { display: inline-block; width: 54px; height: 54px; line-height: 54px; background: #b3541e; color: #fff; font-size: 34px; font-weight: bold; border-radius: 10px; vertical-align: middle; margin: 0 6px; }
+#board { display: grid; grid-template-columns: repeat(5, 56px); gap: 7px; justify-content: center; margin: 12px 0; }
+.cell { width: 56px; height: 56px; padding: 0; font-size: 28px; background: #ffe8a3; border: 2px solid #d9a441; border-radius: 9px; color: #22223b; position: relative; }
+.cell small { position: absolute; right: 4px; bottom: 2px; font-size: 10px; color: #8a6d00; }
+.cell .ord { position: absolute; left: 4px; top: 2px; font-size: 11px; color: #b3541e; }
+.cell.picked { background: #b3541e; color: #fff; border-color: #7a2e0d; transform: scale(1.06); }
+.cell.picked small, .cell.picked .ord { color: #ffe8a3; }
+#traced { text-align: center; font-size: 28px; font-weight: bold; letter-spacing: 5px; min-height: 38px; }
+#feedback { min-height: 28px; text-align: center; font-size: 17px; font-weight: bold; margin: 8px 0; }
+#feedback.good { color: #2a7f62; }
+#feedback.bad { color: #c0392b; }
+#feedback.info { color: #555; }
+#chain { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; min-height: 40px; }
+.chainword { background: #22223b; color: #fff; border-radius: 8px; padding: 6px 10px; font-size: 17px; font-weight: bold; letter-spacing: 1px; }
+.chainword small { color: #ffd166; font-weight: normal; }
+.chainarrow { color: #b3541e; font-weight: bold; font-size: 20px; }
+.fever { background: #ff6b35; color: #fff; border-radius: 10px; padding: 8px; text-align: center; font-size: 20px; font-weight: bold; display: none; }
+.fever.on { display: block; animation: pulse 0.8s infinite alternate; }
+@keyframes pulse { from { transform: scale(1); } to { transform: scale(1.03); } }
+.rank { font-size: 26px; color: #b3541e; font-weight: bold; }
+.small { font-size: 14px; color: #777; }
+.hidden { display: none !important; }
